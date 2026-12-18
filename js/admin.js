@@ -32,6 +32,7 @@ export async function adminLoad() {
         admin.products = products;
         admin.loaded = true;
     } catch (error) {
+        console.error('boutique adminLoad failed', error);
         admin.error = 'مش قادر أجيب البيانات. اتأكد من الصلاحيات أو من الاتصال.';
     }
     admin.busy = false;
@@ -111,6 +112,7 @@ export async function adminSaveProduct(fields) {
         admin.message = 'المنتج اتحفظ.';
         return true;
     } catch (error) {
+        console.error('boutique saveProduct failed', error);
         admin.error = 'المنتج ما اتحفظش. اتأكدي إن الـ slug مش مستخدم وإن الصلاحيات مظبوطة.';
         return false;
     }
