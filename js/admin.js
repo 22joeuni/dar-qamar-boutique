@@ -95,7 +95,6 @@ export async function adminSaveProduct(fields) {
         price: Number(fields.price) || 0,
         stock: Number(fields.stock) || 0,
         image: fields.image,
-        alt: fields.alt || fields.name,
         line: fields.line || '',
         fit: fields.fit || '',
         is_new: Boolean(fields.is_new),
@@ -204,7 +203,6 @@ function productForm() {
     <label class="dq-field"><span class="dq-field-label">المخزون</span><input class="dq-input dq-input-ltr" name="stock" type="number" min="0" step="1" value="${Number(p.stock) || 0}" dir="ltr" /></label>
   </div>
   <label class="dq-field"><span class="dq-field-label">رابط الصورة</span><input class="dq-input dq-input-ltr" name="image" value="${escapeHtml(p.image)}" placeholder="photos/name.jpg أو رابط كامل" dir="ltr" required /></label>
-  <label class="dq-field"><span class="dq-field-label">وصف الصورة (alt)</span><input class="dq-input" name="alt" value="${escapeHtml(p.alt || '')}" /></label>
   <label class="dq-field"><span class="dq-field-label">سطر الوصف</span><input class="dq-input" name="line" value="${escapeHtml(p.line || '')}" /></label>
   <label class="dq-field"><span class="dq-field-label">المقاس والقَصّة</span><textarea class="dq-input dq-textarea" name="fit" rows="2">${escapeHtml(p.fit || '')}</textarea></label>
   <label class="dq-field"><span class="dq-field-label">المقاسات (بفاصلة)</span><input class="dq-input" name="sizes" value="${escapeHtml(sizes)}" placeholder="S, M, L" /></label>

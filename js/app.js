@@ -182,7 +182,6 @@ document.addEventListener('submit', async (event) => {
             price: get('price').value,
             stock: get('stock').value,
             image: get('image').value.trim(),
-            alt: get('alt').value.trim(),
             line: get('line').value.trim(),
             fit: get('fit').value.trim(),
             sizes,
